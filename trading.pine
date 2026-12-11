@@ -245,6 +245,6 @@ if barstate.islast
         else if htf_n >= 2 and htf_s > 0 and bias_score < 0
             sn := "⚠️ Counter-Trend Pullback: Intraday bearish vs HTF uptrend. Watch support!"
         string tip = "─── MARKET SENTIMENT ───\nVerdict: " + lbl + " (" + sc + " | " + str.tostring(tot_b) + " Bull / " + str.tostring(tot_r) + " Bear)\n──────────────────\nTIMEFRAME ALIGNMENT (" + str.tostring(tf_b) + " Bull / " + str.tostring(tf_r) + " Bear):\n" + t_1d + t_he + t_hs + t_15 + "──────────────────\nICT ANCHORS (" + str.tostring(ic_b) + " Bull / " + str.tostring(ic_r) + " Bear):\n" + t_6p + t_ny + t_nw + t_nd + "──────────────────\nSAFETY SWITCH:\n" + sn
-        table.cell(bias_tbl, 0, 0, lbl + " (" + sc + ")", text_color=color.white, text_size=size.normal, bgcolor=col, tooltip=tip)
+        table.cell(bias_tbl, 0, 0, lbl + " (" + sc + ")", text_color=color.white, text_size=size.normal, bgcolor=color.new(col, 20), tooltip=tip)
 
 plot(bias_score, title="Market Sentiment Score", display=display.data_window)
