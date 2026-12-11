@@ -178,7 +178,7 @@ plot(i_showMas ? sma_out : na, title="SMA", color=i_smaColor, display=display.pr
 plot(i_showMas ? ema_out : na, title="EMA", color=i_emaColor, display=display.price_scale)
 
 // --- Market Sentiment Banner ---
-var table bias_tbl = table.new(position.top_right, 1, 2, bgcolor=color(na), border_width=0)
+var table bias_tbl = table.new(position.top_right, 1, 1, bgcolor=color(na), border_width=0)
 
 f_latest_ce(float[] tops, float[] btms) =>
     float ce = na
@@ -212,7 +212,7 @@ int bias_score = s_1d + s_he + s_hs + s_15 + s_6p + s_ny + s_nw + s_nd
 int tot_n = tf_n + ic_n, int tot_b = tf_b + ic_b, int tot_r = tf_r + ic_r
 
 if barstate.islast
-    table.clear(bias_tbl, 0, 0, 0, 1)
+    table.clear(bias_tbl, 0, 0, 0, 0)
     if i_showBias and tot_n > 0
         int hi = math.max(2, tot_n - 2), int mid = math.max(2, tot_n - 4)
         string lbl = "NEUTRAL", color col = #5d606b
@@ -245,7 +245,6 @@ if barstate.islast
         else if htf_n >= 2 and htf_s > 0 and bias_score < 0
             sn := "⚠️ Counter-Trend Pullback: Intraday bearish vs HTF uptrend. Watch support!"
         string tip = "─── MARKET SENTIMENT ───\nVerdict: " + lbl + " (" + sc + " | " + str.tostring(tot_b) + " Bull / " + str.tostring(tot_r) + " Bear)\n──────────────────\nTIMEFRAME ALIGNMENT (" + str.tostring(tf_b) + " Bull / " + str.tostring(tf_r) + " Bear):\n" + t_1d + t_he + t_hs + t_15 + "──────────────────\nICT ANCHORS (" + str.tostring(ic_b) + " Bull / " + str.tostring(ic_r) + " Bear):\n" + t_6p + t_ny + t_nw + t_nd + "──────────────────\nSAFETY SWITCH:\n" + sn
-        table.cell(bias_tbl, 0, 0, " ", height=4.0, text_size=size.tiny, bgcolor=color(na))
-        table.cell(bias_tbl, 0, 1, " " + lbl + " (" + sc + ") ", height=5.0, text_color=color.white, text_halign=text.align_center, text_valign=text.align_center, text_size=size.normal, bgcolor=col, tooltip=tip)
+        table.cell(bias_tbl, 0, 0, lbl + " (" + sc + ")", text_color=color.white, text_size=size.normal, bgcolor=col, tooltip=tip)
 
 plot(bias_score, title="Market Sentiment Score", display=display.data_window)
